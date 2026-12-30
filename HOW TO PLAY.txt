@@ -1,0 +1,24 @@
+SNIPER ELITE 4 - 3 ALLIES IN THE CAMPAIGN
+
+ALL 3 PLAYERS
+1. Own Sniper Elite 4 on Steam and have it installed.
+2. Unzip this whole folder, then double-click INSTALL.bat.
+3. Start the game with the desktop icon "Sniper Elite 4 - 3 Allies".
+   Leave the small black window open while you play.
+
+HOST
+1. Create a co-op campaign lobby.
+2. Open SET MISSION PARAMETERS and set INVADERS to OFF. Do this before anyone joins.
+3. Wait until both friends are in, then start the mission.
+
+THE 2 FRIENDS
+Join with BROWSE GAMES. Do not use BROWSE INVASIONS.
+
+GOOD TO KNOW
+- The third player may start a mission away from the other two.
+- If your antivirus blocks SE4AIM.exe, stop. Do not force it.
+- To play without the mod, start Sniper Elite 4 from Steam as usual.
+- REMOVE.bat takes the mod out again.
+
+The mod is SE4AIM 0.7.0 by adiwrites-stack (MIT license, see the mod folder).
+https://github.com/adiwrites-stack/SE4AIM
