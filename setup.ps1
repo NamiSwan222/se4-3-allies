@@ -1,6 +1,6 @@
 param([string]$GameBin,[string]$SaveDir="$env:LOCALAPPDATA\SniperElite4",[string]$BackupRoot,[string]$ShortcutDir,[switch]$Remove)
 $ErrorActionPreference='Stop'
-$sha='7e409ba357977c6eaca4243c8d3a09ec6ef931a2e9bbcbb2522becd7cc268ab3'
+$sha='bc7eabf1a82be31044861dd42d7a9c12e792d2b86d80f438c6ce5efb7e52d77b'
 $mod=Join-Path $PSScriptRoot 'mod'
 if(-not $BackupRoot){ $BackupRoot=Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'SE4 3 Allies save backups' }
 if(-not $ShortcutDir){ $ShortcutDir=[Environment]::GetFolderPath('Desktop') }

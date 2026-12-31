@@ -2,11 +2,12 @@
   "format": 2,
   "id": "on_the_double",
   "save_id": "heil_hawker_sp",
-  "version": 3,
+  "version": 4,
   "uses": {
     "menu_row": 1, "stock_edit": 1, "person_type": 1, "person_edit": 1, "person_new": 1, "pick_one": 1, "route_loop": 1, "escort": 1,
     "search": 1, "kill": 1, "spot": 1, "ring": 1, "document": 1, "voice_lines": 1, "cues": 1, "areas": 1, "fails": 1,
-    "intro_edit": 1, "extraction": 1, "weapon_in_hand": 1, "cut_sounds": 1
+    "intro_edit": 1, "extraction": 1, "weapon_in_hand": 1, "cut_sounds": 1,
+    "places": 1, "agent": 1, "order_sneak_to": 1
   },
   "players": { "max_allied": 1, "invader": true },
   "invader": { "pick": "soldier" },
@@ -29,6 +30,7 @@
     "refuse_classes": ["5D"],
     "unlink": ["21A3F"],
     "keep_objectives": ["191D1", "191C4", "19255", "25671", "191C9", "258F5", "258F6"],
+    "optional_objectives": ["191CF", "191D3"],
     "boxes": [
       { "record": "24A23", "at": [1.82, -22.54, -171.77], "half": [5, 3, 5] },
       { "record": "25824", "at": [5000, 1000, 5000], "half": [1, 1, 1] }
@@ -67,9 +69,16 @@
       "escorts": { "gap": 1.2, "front": { "type": "188D4AF6" }, "rear": { "type": "721AF33" } },
       "spot": { "metres": 60, "degrees": 5, "seconds": 1 },
       "meet": { "metres": 10, "degrees": 40, "height": 3, "again_at": 25 },
-      "stands_when_near": { "up_at": 12, "down_at": 16 }
+      "stands_when_near": { "up_at": 12, "down_at": 16 },
+      "agent": { "nerve": "steady", "noticed": { "moving": 20, "still": 10, "lost": 30 } },
+      "orders": [
+        { "id": "leave", "do": "sneak_to", "when": "harry.freed", "place": "harry_corner",
+          "crossing": { "from": [-42.8, -8.63, -103.5], "to": [-43.8, -8.63, -113.5] } }
+      ]
     }
   },
+
+  "places": { "harry_corner": { "at": [-210, -19.9, -83], "yaw": 34 } },
 
   "routes": {
     "count_lap": {
@@ -203,7 +212,7 @@
     }
   ],
 
-  "fails": [ { "when": "harry.dead", "reason": "harry.dead" } ],
+  "fails": [ { "when": "harry.dead", "reason": "harry.dead" }, { "when": "harry.leave.failed", "reason": "harry.leave.failed" } ],
 
   "extraction": {
     "opens": "all.done", "objective": "258F5", "at": [-210, -19.9, -83], "reach": { "flat": 2, "height": 3 },
