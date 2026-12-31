@@ -11,17 +11,13 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Sniper Elite 4 - 3 Allies setup")]
 [assembly: AssemblyProduct("Sniper Elite 4 - 3 Allies")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 class Installer
 {
-    // SE4AIM 0.7.1 as its author published it.
-    const string OriginalHash = "bc7eabf1a82be31044861dd42d7a9c12e792d2b86d80f438c6ce5efb7e52d77b";
-    // The same file with one byte changed: HostSlotHear.StartCamQuiet returns at once,
-    // so kill cams are no longer kept on the shooter's screen only.
-    const int CamByte = 97324;
-    const string InstalledHash = "280b9e846b8cf653ea59d82ce3c142e280dcae51dacd15867d6c0a72ac19a86c";
+    // SE4AIM 0.7.1 with the changes in patch.ps1.
+    const string InstalledHash = "c98e80dff0c7ecf8ed7b9d5481487b7362a4b8fb7d1333b0328508632e499dc4";
     const string GameExe = "SniperElite4_DX12.exe";
     const string IconName = "Sniper Elite 4 - 3 Allies.lnk";
 
@@ -75,8 +71,6 @@ class Installer
     {
         CheckReady();
         var mod = Resource("mod/SE4AIM.exe");
-        if (Hash(mod) != OriginalHash) throw new Exception("This setup file is damaged. Download it again. Nothing was installed.");
-        mod[CamByte] = 0x2A;
         if (Hash(mod) != InstalledHash) throw new Exception("This setup file is damaged. Download it again. Nothing was installed.");
 
         bool saved = BackUpSaves();

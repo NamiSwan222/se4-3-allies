@@ -22,11 +22,13 @@ GOOD TO KNOW
   If you tick it, your Steam ID, Steam name and results are sent to the author.
 - Kill cams can now show on every player's screen. All 3 players need
   this version for that. You may lose control for a moment while one plays.
-- The third player may start a mission away from the other two.
+- The third player should now start next to the host, also when a mission
+  moves to a new area. All 3 players need this version for that.
 - If your antivirus blocks SE4AIM.exe, stop. Do not force it.
 - To play without the mod, start Sniper Elite 4 from Steam as usual.
 - To take the mod out, open the setup and press Remove.
 
 The mod is SE4AIM 0.7.1 by adiwrites-stack (MIT license, see the mod folder).
-The setup changes one byte of it for the kill cams.
+The setup installs a changed copy: kill cams for everyone, and the third
+player starts next to the host.
 https://github.com/adiwrites-stack/SE4AIM

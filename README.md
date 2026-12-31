@@ -2,7 +2,7 @@
 
 Play the Sniper Elite 4 campaign with three players on the same team.
 
-The three-player part is [SE4AIM 0.7.1](https://github.com/adiwrites-stack/SE4AIM) by adiwrites-stack, included under its MIT license. This repo adds a one-file installer and turns on kill cams for every player.
+The three-player part is [SE4AIM 0.7.1](https://github.com/adiwrites-stack/SE4AIM) by adiwrites-stack, included under its MIT license. This repo adds a one-file installer, turns on kill cams for every player and fixes the third player being left behind.
 
 ## Install
 
@@ -28,25 +28,28 @@ To update, download the setup again and press **Install again / update**. To tak
 
 SE4AIM keeps the bullet kill cam on the shooter's screen. This setup turns that filter off, so the game decides who sees it, as it does without the mod. Each player's own copy decides what that player sees, so everyone needs this version. While a shared kill cam plays, you may lose control for a moment.
 
+## Third player left behind
+
+With three allies, SE4AIM only moved the first friend in its list next to the host. The other friend could be left behind, for example when mission 2 goes from the first area to the main map. In this version each friend's own copy moves that friend, also after a quick area change. A friend who walks away during play is not moved. Everyone needs this version.
+
 ## What the setup does
 
 - Finds the game in your Steam libraries.
 - Backs up your saves to `Documents\SE4 3 Allies save backups`, if you have any.
 - Copies `SE4AIM.exe` and its mission files into the game's `bin` folder. It does not replace any game files.
-- Changes one byte in the installed `SE4AIM.exe` for the kill cams (offset 97324, `00` to `2A`) and checks the result. The file in `mod` is the original.
+- Installs the changed `SE4AIM.exe` from `changed` and checks it. The file in `mod` is the original, and `src\patch.ps1` makes every change.
 - Adds a desktop icon.
 
 **Remove** takes out the mod and the icon. It leaves the mod's settings and logs, your saves and your backups.
 
 ## Build it yourself
 
-Run `src\build.ps1`. It uses the C# compiler that comes with Windows.
+Run `src\build.ps1`. It uses the C# compiler that comes with Windows. To make `changed\SE4AIM.exe` again, run `src\patch.ps1 -Cecil <path to Mono.Cecil.dll>`.
 
 ## Status
 
-- Tested: installing, updating and removing on a test folder, and SE4AIM's own self-test after the kill cam change.
-- Not tested yet: kill cams for everyone in a real mission.
-- Known SE4AIM issue: with invaders off, the third player may start a mission away from the other two.
+- Tested: installing, updating and removing on a test folder, SE4AIM's own self-test after the changes, and the third-player fix with three simulated players.
+- Not tested yet in a real mission: kill cams for everyone and the third-player fix.
 - SE4AIM has an optional online leaderboard, **AIM REWARDS**, on its COSMETICS page. It is off by default and not needed here. If you turn it on, your Steam ID, Steam name and results are sent to its author.
 - SE4AIM's source is not published.
 
